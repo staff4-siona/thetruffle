@@ -1,0 +1,99 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\View\View;
+
+class HomeController extends Controller
+{
+    public function index(): View
+    {
+        $flavors = [
+            [
+                'id' => 'flavor',
+                'title' => 'Cotton Candy.',
+                'subtitle' => "It's Finally Here",
+                'cta' => 'Shop',
+                'href' => '#dealer',
+                'image' => 'storage/images/long1.jpg',
+                'align' => 'left',
+            ],
+            [
+                'id' => null,
+                'title' => 'crunchy malt.',
+                'subtitle' => 'I Want Ice Cream, Now',
+                'cta' => 'GO',
+                'href' => '#gallery',
+                'image' => 'storage/images/long2-1.jpg',
+                'align' => 'right',
+            ],
+            [
+                'id' => null,
+                'title' => 'Cookie monster.',
+                'subtitle' => 'Local + Pickup',
+                'cta' => 'GO',
+                'href' => '#about',
+                'image' => 'storage/images/long3.jpg',
+                'align' => 'left',
+            ],
+            [
+                'id' => null,
+                'title' => 'lotus biscoff.',
+                'subtitle' => 'Drip For All',
+                'cta' => 'Shop',
+                'href' => '#dealer',
+                'image' => 'storage/images/long4.jpg',
+                'align' => 'right',
+            ],
+        ];
+
+        $quotes = [
+            [
+                'text' => 'Ice cream is my religion',
+                'image' => 'storage/images/long1.jpg',
+                'color' => '#833ca3',
+            ],
+            [
+                'text' => 'less talk, more ice cream',
+                'image' => 'storage/images/long4.jpg',
+                'color' => '#4054b2',
+            ],
+            [
+                'text' => 'Hello ice cream, goodbye diet',
+                'image' => 'storage/images/long3.jpg',
+                'color' => '#1abc9c',
+            ],
+        ];
+
+        $gallery = [
+            ['src' => 'storage/images/photo1650941053.jpeg', 'thumb' => 'storage/images/photo1650941053-768x1152.jpeg', 'alt' => 'Truffle Ice Cream gallery photo 1'],
+            ['src' => 'storage/images/photo1650941051.jpeg', 'thumb' => 'storage/images/photo1650941051-768x1152.jpeg', 'alt' => 'Truffle Ice Cream gallery photo 2'],
+            ['src' => 'storage/images/photo1650941051-7.jpeg', 'thumb' => 'storage/images/photo1650941051-7-768x1152.jpeg', 'alt' => 'Truffle Ice Cream gallery photo 3'],
+            ['src' => 'storage/images/photo1650941051-6.jpeg', 'thumb' => 'storage/images/photo1650941051-6-768x1152.jpeg', 'alt' => 'Truffle Ice Cream gallery photo 4'],
+            ['src' => 'storage/images/photo1650941051-4.jpeg', 'thumb' => 'storage/images/photo1650941051-4-768x1152.jpeg', 'alt' => 'Truffle Ice Cream gallery photo 5'],
+            ['src' => 'storage/images/photo1650941051-3.jpeg', 'thumb' => 'storage/images/photo1650941051-3-768x1152.jpeg', 'alt' => 'Truffle Ice Cream gallery photo 6'],
+            ['src' => 'storage/images/photo1650941051-2.jpeg', 'thumb' => 'storage/images/photo1650941051-2-768x1152.jpeg', 'alt' => 'Truffle Ice Cream gallery photo 7'],
+            ['src' => 'storage/images/photo1650941051-1.jpeg', 'thumb' => 'storage/images/photo1650941051-1-768x1152.jpeg', 'alt' => 'Truffle Ice Cream gallery photo 8'],
+            ['src' => 'storage/images/gal.jpg', 'thumb' => 'storage/images/gal-768x1152.jpg', 'alt' => 'Truffle Ice Cream gallery photo 9'],
+        ];
+
+        return view('home', compact('flavors', 'quotes', 'gallery'));
+    }
+
+    public function submitFranchise(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'name' => ['nullable', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255'],
+            'message' => ['nullable', 'string', 'max:5000'],
+        ]);
+
+        Log::info('Franchise inquiry received', $validated);
+
+        return redirect()->to(route('home') . '#dealer')
+            ->with('franchise_success', 'Thank you! Your franchise inquiry has been received. We will get back to you soon.');
+    }
+}
