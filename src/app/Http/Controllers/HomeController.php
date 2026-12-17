@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\FranchiseInquiry;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\View\View;
 
@@ -90,11 +91,39 @@ class HomeController extends Controller
             'name' => ['nullable', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
             'message' => ['nullable', 'string', 'max:5000'],
+            'g-recaptcha-response' => ['required', 'string'],
+        ], [
+            'g-recaptcha-response.required' => 'Please complete the Google reCAPTCHA verification.',
         ]);
 
-        FranchiseInquiry::create($validated);
+        $secretKey = config('services.recaptcha.secret_key');
+        if (blank($secretKey)) {
+            return redirect()->to(route('home') . '#dealer')
+                ->withErrors(['g-recaptcha-response' => 'Google reCAPTCHA is not configured. Please set RECAPTCHA_SITE_KEY and RECAPTCHA_SECRET_KEY in .env.'])
+                ->withInput($request->except('g-recaptcha-response'));
+        }
 
-        Log::info('Franchise inquiry received', $validated);
+        $verifyResponse = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
+            'secret' => $secretKey,
+            'response' => $validated['g-recaptcha-response'],
+            'remoteip' => $request->ip(),
+        ]);
+
+        if (! $verifyResponse->successful() || ! $verifyResponse->json('success')) {
+            return redirect()->to(route('home') . '#dealer')
+                ->withErrors(['g-recaptcha-response' => 'Google reCAPTCHA verification failed. Please try again.'])
+                ->withInput($request->except('g-recaptcha-response'));
+        }
+
+        $inquiryData = [
+            'name' => $validated['name'] ?? null,
+            'email' => $validated['email'],
+            'message' => $validated['message'] ?? null,
+        ];
+
+        FranchiseInquiry::create($inquiryData);
+
+        Log::info('Franchise inquiry received', $inquiryData);
 
         return redirect()->to(route('home') . '#dealer')
             ->with('franchise_success', 'Thank you! Your franchise inquiry has been received. We will get back to you soon.');

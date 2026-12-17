@@ -187,6 +187,17 @@
                 </div>
 
                 <div>
+                    @if (config('services.recaptcha.site_key'))
+                        <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}"></div>
+                        <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+                    @else
+                        <div class="p-3 bg-amber-100 border border-amber-400 text-amber-900 text-sm rounded-sm">
+                            Google reCAPTCHA is not configured yet. Set <code>RECAPTCHA_SITE_KEY</code> and <code>RECAPTCHA_SECRET_KEY</code> in <code>.env</code>.
+                        </div>
+                    @endif
+                </div>
+
+                <div>
                     <button type="submit"
                             class="w-full sm:w-auto px-8 py-3 bg-[#E74C25] hover:bg-[#0A303A] text-white font-semibold uppercase tracking-wide transition-colors cursor-pointer">
                         Send

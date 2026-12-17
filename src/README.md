@@ -16,7 +16,7 @@ A Laravel 13 recreation of the **Truffle Ice Cream** (`thetruffle.in`) website, 
 - **Quote Carousel**: Auto-advancing slider with previous/next controls and slide indicators.
 - **Photo Gallery & Lightbox**: 3-column responsive grid of 9 gallery images with an interactive keyboard-accessible (`Esc`, `ArrowLeft`, `ArrowRight`) lightbox modal.
 - **About Us & Location**: Brand story sections (`long5.jpg`) and embedded Google Map for the Mangalore outlet.
-- **Franchise Inquiry Form**: Validated `POST /franchise-inquiry` endpoint with CSRF protection, SQLite persistence (`franchise_inquiries` table), inline error display, and success flash feedback.
+- **Franchise Inquiry Form**: Validated `POST /franchise-inquiry` endpoint with CSRF protection, Google reCAPTCHA v2 verification, SQLite persistence (`franchise_inquiries` table), inline error display, and success flash feedback.
 - **Owner Applications View**: `GET /franchise-inquiries` page displaying all submitted franchise applications (`#`, `Name`, `Email`, `Message`, `Submitted At`), ordered newest first.
 - **5-Column Footer**: Right-aligned quick links, centered logo, Mangalore address and phone (`+91 9591984114`), franchise CTA, and social links.
 
@@ -82,6 +82,25 @@ ln -sfn ../storage/app/public public/storage
 npm install
 npm run build
 php artisan serve
+```
+
+## Google reCAPTCHA Setup
+
+The franchise form uses **Google reCAPTCHA v2** ("I'm not a robot" Checkbox), which is free up to 10,000 assessments/month:
+
+1. Create a site at [https://www.google.com/recaptcha/admin/create](https://www.google.com/recaptcha/admin/create) (choose **Challenge (v2)** → **"I'm not a robot" Checkbox** and add `localhost` for local testing or your production domain).
+2. Add your keys to `src/.env`:
+
+```env
+RECAPTCHA_SITE_KEY=your_free_site_key
+RECAPTCHA_SECRET_KEY=your_free_secret_key
+```
+
+For local development without an account, Google's official test keys can be used (these always pass and show a *"for testing purposes only"* notice):
+
+```env
+RECAPTCHA_SITE_KEY=6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI
+RECAPTCHA_SECRET_KEY=6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe
 ```
 
 ## Viewing Franchise Applications (Owner)
