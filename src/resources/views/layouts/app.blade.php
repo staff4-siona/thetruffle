@@ -19,7 +19,7 @@
     </div>
 
     {{-- Header --}}
-    <header id="masthead" class="bg-[#333333] text-white relative z-40">
+    <header id="masthead" class="bg-[#333333] text-white sticky top-0 z-40">
         {{-- Top Row: Hamburger | Logo | Search --}}
         <section class="w-full bg-[#333333]">
             <div class="max-w-[1260px] mx-auto px-4 flex items-center">
@@ -72,36 +72,36 @@
                 </div>
             </div>
         </section>
-
-        {{-- Second Row: Centered Horizontal Nav Menu with White Vertical Dividers --}}
-        <section class="w-full bg-[#333333]">
-            <div class="max-w-[1260px] mx-auto px-4">
-                <nav aria-label="Main Navigation">
-                    <ul class="flex flex-wrap items-center justify-center py-2.5 text-[15px] md:text-base">
-                        <li class="flex items-center">
-                            <a href="#home" class="truffle-nav-link mx-3 md:mx-[27.5px]">Home</a>
-                        </li>
-                        <li class="h-4 w-px bg-white"></li>
-                        <li class="flex items-center">
-                            <a href="#about" class="truffle-nav-link mx-3 md:mx-[27.5px]">About Us</a>
-                        </li>
-                        <li class="h-4 w-px bg-white"></li>
-                        <li class="flex items-center">
-                            <a href="#flavor" class="truffle-nav-link mx-3 md:mx-[27.5px]">Menu</a>
-                        </li>
-                        <li class="h-4 w-px bg-white"></li>
-                        <li class="flex items-center">
-                            <a href="#gallery" class="truffle-nav-link mx-3 md:mx-[27.5px]">Gallery</a>
-                        </li>
-                        <li class="h-4 w-px bg-white"></li>
-                        <li class="flex items-center">
-                            <a href="#dealer" class="truffle-nav-link mx-3 md:mx-[27.5px]">Franchise</a>
-                        </li>
-                    </ul>
-                </nav>
-            </div>
-        </section>
     </header>
+
+    {{-- Second Row: Centered Horizontal Nav Menu (scrolls with page) --}}
+    <section class="w-full bg-[#333333] text-white">
+        <div class="max-w-[1260px] mx-auto px-4">
+            <nav aria-label="Main Navigation">
+                <ul class="flex flex-wrap items-center justify-center py-2.5 text-[15px] md:text-base">
+                    <li class="flex items-center">
+                        <a href="#home" class="truffle-nav-link mx-3 md:mx-[27.5px]">Home</a>
+                    </li>
+                    <li class="h-4 w-px bg-white"></li>
+                    <li class="flex items-center">
+                        <a href="#about" class="truffle-nav-link mx-3 md:mx-[27.5px]">About Us</a>
+                    </li>
+                    <li class="h-4 w-px bg-white"></li>
+                    <li class="flex items-center">
+                        <a href="#flavor" class="truffle-nav-link mx-3 md:mx-[27.5px]">Menu</a>
+                    </li>
+                    <li class="h-4 w-px bg-white"></li>
+                    <li class="flex items-center">
+                        <a href="#gallery" class="truffle-nav-link mx-3 md:mx-[27.5px]">Gallery</a>
+                    </li>
+                    <li class="h-4 w-px bg-white"></li>
+                    <li class="flex items-center">
+                        <a href="#dealer" class="truffle-nav-link mx-3 md:mx-[27.5px]">Franchise</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </section>
 
     {{-- Full-Screen Search Overlay --}}
     <div id="search-overlay" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4">

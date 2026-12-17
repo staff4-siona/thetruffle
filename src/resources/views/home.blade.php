@@ -3,15 +3,14 @@
 @section('content')
 
     {{-- Hero Section --}}
-    <section id="home" class="relative min-h-[500px] flex items-center bg-center bg-cover bg-no-repeat mb-[30px]"
-             style="--bg-desktop: url('{{ asset('storage/images/topimg.jpg') }}'); --bg-mobile: url('{{ asset('storage/images/topimgmob.jpg') }}');">
+    <section id="home" class="relative min-h-[500px] flex items-center bg-center bg-cover bg-no-repeat mt-[15px] md:mt-0 mb-0 md:mb-[30px]">
         <div class="absolute inset-0 bg-center bg-cover bg-no-repeat hidden md:block"
              style="background-image: url('{{ asset('storage/images/topimg.jpg') }}');"></div>
         <div class="absolute inset-0 bg-center bg-cover bg-no-repeat md:hidden"
              style="background-image: url('{{ asset('storage/images/topimgmob.jpg') }}');"></div>
 
-        <div class="relative z-10 w-full max-w-7xl mx-auto px-4 md:pl-[200px] py-12">
-            <div class="truffle-card p-8 md:p-[50px] max-w-xl">
+        <div class="relative z-10 w-full max-w-[1260px] mx-auto px-[10px] md:pl-[200px] py-12">
+            <div class="truffle-card p-[25px] md:p-[50px] w-[95%] md:w-auto md:max-w-xl">
                 <h1 class="text-[22px] md:text-[40px] font-bold uppercase leading-tight text-[#0A303A]">
                     New culture of ice cream.
                 </h1>
@@ -22,19 +21,19 @@
     {{-- Flavors Showcase --}}
     @foreach ($flavors as $flavor)
         <section @if ($flavor['id']) id="{{ $flavor['id'] }}" @endif
-                 class="relative min-h-[500px] md:min-h-[600px] flex items-center bg-center bg-cover bg-no-repeat {{ $loop->first ? 'mt-0' : 'mt-[30px]' }} mb-[30px]"
+                 class="relative min-h-[500px] md:min-h-[600px] flex items-center bg-center bg-cover bg-no-repeat {{ $loop->first ? 'mt-0 mb-0' : 'mt-[30px] mb-[30px]' }}"
                  style="background-image: url('{{ asset($flavor['image']) }}');">
-            <div class="w-full max-w-7xl mx-auto px-4 sm:px-8 flex {{ $flavor['align'] === 'right' ? 'justify-end' : 'justify-start' }}">
-                <div class="truffle-card p-8 md:p-[50px] max-w-lg w-full">
-                    <h2 class="text-4xl md:text-[50px] font-bold uppercase leading-none text-[#0A303A]">
+            <div class="w-full max-w-[1260px] mx-auto px-4 sm:px-8 flex {{ $flavor['align'] === 'right' ? 'justify-end' : 'justify-start' }}">
+                <div class="truffle-card p-[15px] md:p-[50px] w-[95%] md:w-auto md:max-w-lg">
+                    <h2 class="text-[22px] md:text-[50px] font-bold uppercase leading-none text-[#0A303A]">
                         {{ $flavor['title'] }}
                     </h2>
-                    <p class="mt-3 text-xl md:text-[26px] font-bold text-[#007564]">
+                    <p class="mt-3 text-[20px] md:text-[26px] font-bold text-[#007564]">
                         {{ $flavor['subtitle'] }}
                     </p>
                     <div class="mt-6">
                         <a href="{{ $flavor['href'] }}"
-                           class="truffle-btn-outline inline-flex items-center justify-center w-20 h-20 text-base font-bold uppercase tracking-wide">
+                           class="truffle-btn-outline inline-flex items-center justify-center p-[20px] min-w-[68px] min-h-[68px] text-base font-bold uppercase tracking-wide">
                             {{ $flavor['cta'] }}
                         </a>
                     </div>
@@ -44,14 +43,13 @@
     @endforeach
 
     {{-- Quote Carousel --}}
-    <section class="relative h-[420px] md:h-[520px] overflow-hidden mt-[30px] mb-[30px]">
+    <section class="relative h-[500px] overflow-hidden mt-[30px] mb-[30px]">
         @foreach ($quotes as $index => $quote)
             <div data-quote-slide
                  class="absolute inset-0 flex items-center justify-center bg-center bg-cover transition-opacity duration-700 {{ $index === 0 ? 'opacity-100 z-10' : 'opacity-0 z-0' }}"
                  style="background-color: {{ $quote['color'] }}; background-image: url('{{ asset($quote['image']) }}');">
-                <div class="absolute inset-0 bg-white/55"></div>
-                <div class="relative z-10 max-w-4xl mx-auto px-8 text-center">
-                    <blockquote class="text-3xl sm:text-4xl md:text-[43px] font-bold uppercase leading-tight text-[#333333]">
+                <div class="relative z-10 max-w-full md:max-w-[80%] mx-auto px-6 text-center">
+                    <blockquote class="inline-block bg-white p-[15px] text-[26px] md:text-[43px] font-bold uppercase leading-tight text-[#333333]">
                         {{ $quote['text'] }}
                     </blockquote>
                 </div>
@@ -107,25 +105,28 @@
     </section>
 
     {{-- About Us Section --}}
-    <section id="about" class="relative min-h-[540px] flex items-center bg-center bg-cover bg-no-repeat mt-[30px]"
+    <section id="about" class="relative min-h-[500px] flex items-center bg-center bg-cover bg-no-repeat mt-[30px] p-4 md:p-[50px]"
              style="background-image: url('{{ asset('storage/images/long5.jpg') }}');">
-        <div class="w-full max-w-7xl mx-auto px-4 sm:px-8 py-12">
-            <div class="truffle-card p-8 md:p-[50px] max-w-2xl">
-                <h2 class="text-3xl md:text-[45px] font-bold uppercase text-[#333333]">
+        <div class="w-full max-w-[1260px] mx-auto">
+            <div class="truffle-card p-[15px] md:p-[50px] w-full md:w-[55%]">
+                <h2 class="text-[30px] md:text-[45px] font-bold uppercase text-[#0A303A]">
                     About Us.
                 </h2>
-                <p class="mt-4 text-lg font-medium leading-relaxed text-[#007564]">
+                <p class="mt-4 text-[18px] font-medium leading-relaxed text-[#007564] text-justify">
                     An astounding dessert experience with a quirky story. Created by its founders to revolutionize the ice cream market, we started our journey with the unique aim of creating a culture and setting a space for the true ice cream lovers in town.
                 </p>
             </div>
         </div>
     </section>
 
-    <section class="mt-[30px] px-4 sm:px-8 py-8 max-w-[1260px] mx-auto">
-        <div class="truffle-card p-8 md:p-[50px]">
-            <p class="text-lg font-medium leading-relaxed text-[#007564] text-justify">
-                We&rsquo;ve curated a distinctive set of flavours, making us among the first of its kind in India. We, at Truffle ice creams were able to capitalise on the trend upon opening our first outlet in Mangalore, Karnataka on September 13th, 2021 with our hand crafted ice creams. Our signature ice cream stuffed in between a warm, freshly baked beignet, is a must try. At truffle, we are proud to have a strong and consistent brand identity, hence spreading a sense of culture, lifestyle and belonging in the age of social media which has allowed us to break through from the old-fashion ice cream parlours and develop as a formidable and revolutionary business above and beyond the norms and trends.
-            </p>
+    <section class="relative mt-[30px] bg-center bg-cover bg-no-repeat p-4 md:p-[50px]"
+             style="background-image: url('{{ asset('storage/images/long4.jpg') }}');">
+        <div class="w-full max-w-[1260px] mx-auto flex justify-end">
+            <div class="truffle-card p-[15px] md:p-[50px] w-full md:w-[55%]">
+                <p class="text-[18px] font-medium leading-relaxed text-[#007564] text-justify">
+                    We&rsquo;ve curated a distinctive set of flavours, making us among the first of its kind in India. We, at Truffle ice creams were able to capitalise on the trend upon opening our first outlet in Mangalore, Karnataka on September 13th, 2021 with our hand crafted ice creams. Our signature ice cream stuffed in between a warm, freshly baked beignet, is a must try. At truffle, we are proud to have a strong and consistent brand identity, hence spreading a sense of culture, lifestyle and belonging in the age of social media which has allowed us to break through from the old-fashion ice cream parlours and develop as a formidable and revolutionary business above and beyond the norms and trends.
+                </p>
+            </div>
         </div>
     </section>
 
