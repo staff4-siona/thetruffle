@@ -16,7 +16,8 @@ A Laravel 13 recreation of the **Truffle Ice Cream** (`thetruffle.in`) website, 
 - **Quote Carousel**: Auto-advancing slider with previous/next controls and slide indicators.
 - **Photo Gallery & Lightbox**: 3-column responsive grid of 9 gallery images with an interactive keyboard-accessible (`Esc`, `ArrowLeft`, `ArrowRight`) lightbox modal.
 - **About Us & Location**: Brand story sections (`long5.jpg`) and embedded Google Map for the Mangalore outlet.
-- **Franchise Inquiry Form**: Validated `POST /franchise-inquiry` endpoint with CSRF protection, inline error display, and success flash feedback.
+- **Franchise Inquiry Form**: Validated `POST /franchise-inquiry` endpoint with CSRF protection, SQLite persistence (`franchise_inquiries` table), inline error display, and success flash feedback.
+- **Owner Applications View**: `GET /franchise-inquiries` page displaying all submitted franchise applications (`#`, `Name`, `Email`, `Message`, `Submitted At`), ordered newest first.
 - **5-Column Footer**: Right-aligned quick links, centered logo, Mangalore address and phone (`+91 9591984114`), franchise CTA, and social links.
 
 ## Project Structure
@@ -25,15 +26,20 @@ A Laravel 13 recreation of the **Truffle Ice Cream** (`thetruffle.in`) website, 
 ├── compose.yaml                          # Docker Compose service (ports 8090:8000, 5174:5173)
 ├── Dockerfile                            # Container image definition
 └── src/
-    ├── app/Http/Controllers/
-    │   └── HomeController.php            # Renders home page & handles franchise form
+    ├── app/
+    │   ├── Http/Controllers/
+    │   │   └── HomeController.php        # Renders pages, saves & lists franchise inquiries
+    │   └── Models/
+    │       └── FranchiseInquiry.php      # Eloquent model for franchise applications
+    ├── database/migrations/              # Includes franchise_inquiries table migration
     ├── resources/
     │   ├── css/app.css                   # Tailwind CSS v4 & custom Truffle styles
     │   ├── js/app.js                     # Preloader, menu, search, carousel & lightbox
     │   └── views/
     │       ├── layouts/app.blade.php     # Master layout, header & 5-column footer
-    │       └── home.blade.php            # Main landing page sections
-    ├── routes/web.php                    # GET / and POST /franchise-inquiry
+    │       ├── home.blade.php            # Main landing page sections
+    │       └── inquiries.blade.php       # Owner view of franchise applications
+    ├── routes/web.php                    # GET /, POST /franchise-inquiry, GET /franchise-inquiries
     ├── storage/app/public/images/        # Local site images (29 assets)
     └── public/storage -> ../storage/app/public
 ```
@@ -76,6 +82,18 @@ ln -sfn ../storage/app/public public/storage
 npm install
 npm run build
 php artisan serve
+```
+
+## Viewing Franchise Applications (Owner)
+
+Submitted franchise applications are stored in the `franchise_inquiries` database table and can be viewed in the browser at:
+
+- **`http://localhost:8090/franchise-inquiries`** (or `/franchise-inquiries` on your local server)
+
+You can also inspect the records from the terminal inside `src/`:
+
+```bash
+php artisan tinker --execute="dump(\App\Models\FranchiseInquiry::latest()->get()->toArray());"
 ```
 
 ## Testing
