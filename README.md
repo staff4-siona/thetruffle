@@ -1,0 +1,87 @@
+# Truffle Ice Cream — Laravel Website
+
+A Laravel 13 recreation of the **Truffle Ice Cream** (`thetruffle.in`) website, built with Blade templates, Tailwind CSS v4, and Vite, with all media assets stored locally in `storage/app/public/images`.
+
+## Tech Stack
+
+- **Backend**: PHP 8.3+, Laravel 13 (`laravel/framework: ^13.17`)
+- **Frontend**: Blade, Tailwind CSS v4 (`@tailwindcss/vite`), Vite 8, Vanilla JS
+- **Database**: SQLite (default local configuration)
+- **Containerization**: Docker & Docker Compose (`../compose.yaml`, `../Dockerfile`)
+
+## Features
+
+- **Header & Navigation**: Two-row `#333333` header featuring a hamburger dropdown menu, centered logo, full-screen search overlay, and a horizontal navigation bar with white vertical dividers.
+- **Hero & Flavors Showcase**: Responsive hero banner (`topimg.jpg` / `topimgmob.jpg`) and four full-bleed flavor sections (*Cotton Candy.*, *crunchy malt.*, *Cookie monster.*, *lotus biscoff.*) with `#FFFFFFD1` overlay cards and circular CTA buttons.
+- **Quote Carousel**: Auto-advancing slider with previous/next controls and slide indicators.
+- **Photo Gallery & Lightbox**: 3-column responsive grid of 9 gallery images with an interactive keyboard-accessible (`Esc`, `ArrowLeft`, `ArrowRight`) lightbox modal.
+- **About Us & Location**: Brand story sections (`long5.jpg`) and embedded Google Map for the Mangalore outlet.
+- **Franchise Inquiry Form**: Validated `POST /franchise-inquiry` endpoint with CSRF protection, inline error display, and success flash feedback.
+- **5-Column Footer**: Right-aligned quick links, centered logo, Mangalore address and phone (`+91 9591984114`), franchise CTA, and social links.
+
+## Project Structure
+
+```text
+├── compose.yaml                          # Docker Compose service (ports 8090:8000, 5174:5173)
+├── Dockerfile                            # Container image definition
+└── src/
+    ├── app/Http/Controllers/
+    │   └── HomeController.php            # Renders home page & handles franchise form
+    ├── resources/
+    │   ├── css/app.css                   # Tailwind CSS v4 & custom Truffle styles
+    │   ├── js/app.js                     # Preloader, menu, search, carousel & lightbox
+    │   └── views/
+    │       ├── layouts/app.blade.php     # Master layout, header & 5-column footer
+    │       └── home.blade.php            # Main landing page sections
+    ├── routes/web.php                    # GET / and POST /franchise-inquiry
+    ├── storage/app/public/images/        # Local site images (29 assets)
+    └── public/storage -> ../storage/app/public
+```
+
+## Getting Started
+
+### Option 1: Docker Compose (Recommended)
+
+From the repository root (`/home/siona/projects/thetruffle`):
+
+```bash
+docker compose up -d
+```
+
+Ensure the storage symlink is relative so it resolves both inside the container (`/var/www/html`) and on the host:
+
+```bash
+docker compose exec app ln -sfn ../storage/app/public public/storage
+```
+
+Build frontend assets inside `src/`:
+
+```bash
+npm install
+npm run build
+```
+
+Visit `http://localhost:8090`.
+
+### Option 2: Local PHP & Node
+
+From `src/`:
+
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --force
+ln -sfn ../storage/app/public public/storage
+npm install
+npm run build
+php artisan serve
+```
+
+## Testing
+
+Run the test suite from `src/`:
+
+```bash
+php artisan test
+```
