@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\FranchiseInquiry;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -91,9 +92,18 @@ class HomeController extends Controller
             'message' => ['nullable', 'string', 'max:5000'],
         ]);
 
+        FranchiseInquiry::create($validated);
+
         Log::info('Franchise inquiry received', $validated);
 
         return redirect()->to(route('home') . '#dealer')
             ->with('franchise_success', 'Thank you! Your franchise inquiry has been received. We will get back to you soon.');
+    }
+
+    public function inquiries(): View
+    {
+        $inquiries = FranchiseInquiry::latest()->get();
+
+        return view('inquiries', compact('inquiries'));
     }
 }
